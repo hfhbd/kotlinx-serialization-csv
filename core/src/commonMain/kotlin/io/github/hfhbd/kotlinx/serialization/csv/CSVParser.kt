@@ -81,7 +81,7 @@ internal fun String.parse(
                             break@normal
                         }
 
-                        currentChar == lineSeparator.first() && substring(index until index + lineSeparator.length) == lineSeparator -> {
+                        currentChar == lineSeparator.first() && startsWith(lineSeparator, index) -> {
                             yield(createNode(start, index))
                             index += lineSeparator.length
                             yield(CSVNode.NewLine)

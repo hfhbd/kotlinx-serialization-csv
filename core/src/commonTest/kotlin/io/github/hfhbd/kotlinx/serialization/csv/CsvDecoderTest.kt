@@ -15,6 +15,18 @@ import kotlin.time.Instant
 class CsvDecoderTest {
 
     @Test
+    fun partialLineSeparatorAtEndOfField() {
+        val format = CSVFormat { lineSeparator = "||" }
+        val row = NamedValue("end|")
+        val csv = format.encodeToString(NamedValue.serializer(), row)
+        assertEquals("value||end|", csv)
+        assertEquals(row, format.decodeFromString(NamedValue.serializer(), csv))
+    }
+
+    @Serializable
+    private data class NamedValue(val value: String)
+
+    @Test
     fun normal() {
         val csv = """
             bar

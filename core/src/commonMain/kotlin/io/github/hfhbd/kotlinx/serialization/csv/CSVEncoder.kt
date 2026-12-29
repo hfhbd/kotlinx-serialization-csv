@@ -26,16 +26,7 @@ internal class CSVEncoderImpl(
         if (afterFirst) {
             builder.append(configuration.separator)
         }
-        val valueToAppend = value.toString()
-        val quote =
-            configuration.alwaysEmitQuotes || configuration.separator in valueToAppend || configuration.lineSeparator in valueToAppend
-        if (quote) {
-            builder.append('"')
-            builder.append(valueToAppend.escapeQuotes())
-            builder.append('"')
-        } else {
-            builder.append(valueToAppend)
-        }
+        builder.appendField(value.toString(), configuration)
         afterFirst = true
     }
 
@@ -80,7 +71,9 @@ internal class CSVEncoderImpl(
 
     override fun encodeInline(descriptor: SerialDescriptor): Encoder {
         if (level == 0) {
-            builder.append(configuration.lineSeparator)
+            if (builder.isNotEmpty()) {
+                builder.append(configuration.lineSeparator)
+            }
             afterFirst = false
         }
         return this
@@ -91,4 +84,15 @@ internal class CSVEncoderImpl(
     }
 }
 
-internal fun String.escapeQuotes(): String = replace("\"", "\"\"")
+private fun String.needsQuotes(configuration: CSVConfiguration): Boolean =
+    '"' in this || configuration.separator in this || configuration.lineSeparator in this
+
+internal fun StringBuilder.appendField(value: String, configuration: CSVConfiguration) {
+    if (configuration.alwaysEmitQuotes || value.needsQuotes(configuration)) {
+        append('"')
+        append(value.replace("\"", "\"\""))
+        append('"')
+    } else {
+        append(value)
+    }
+}
