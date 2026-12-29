@@ -10,6 +10,7 @@ plugins {
     id("io.github.hfhbd.mavencentral")
     id("org.jetbrains.dokka")
     id("app.cash.licensee")
+    id("io.gitlab.arturbosch.detekt")
 }
 
 kotlin {
@@ -167,5 +168,18 @@ dokka {
                 url("https://kotlinlang.org/api/kotlinx.serialization/")
             }
         }
+    }
+}
+
+detekt {
+    parallel = true
+    autoCorrect = true
+    buildUponDefaultConfig = true
+    reports {
+        sarif.required = true
+    }
+
+    dependencies {
+        detektPlugins("io.gitlab.arturbosch.detekt:detekt-formatting:${detekt.toolVersion}")
     }
 }

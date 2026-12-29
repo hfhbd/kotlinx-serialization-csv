@@ -149,10 +149,7 @@ internal class CSVDecoderImpl(
 
     override fun decodeEnum(enumDescriptor: SerialDescriptor): Int = enumDescriptor.elementNames.indexOf(decodeString())
 
-    override fun decodeSequentially(): Boolean {
-        val r = decodesSequentially
-        return r
-    }
+    override fun decodeSequentially() = decodesSequentially
 
     override fun decodeElementIndex(descriptor: SerialDescriptor): Int {
         if (descriptor.kind is StructureKind.LIST) {
