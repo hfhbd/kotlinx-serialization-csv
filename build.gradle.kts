@@ -1,6 +1,5 @@
 plugins {
     id("org.jetbrains.dokka")
-    id("io.gitlab.arturbosch.detekt")
 }
 
 dokka {
@@ -14,26 +13,6 @@ dokka {
     }
     pluginsConfiguration.html {
         homepageLink = "https://github.com/hfhbd/kotlinx-serialization-csv"
-    }
-}
-
-detekt {
-    source.from(fileTree(layout.settingsDirectory) {
-        include("**/*.kt")
-        exclude("**/*.kts")
-        exclude("**/resources/**")
-        exclude("**/generated/**")
-        exclude("**/build/**")
-    })
-    parallel = true
-    autoCorrect = true
-    buildUponDefaultConfig = true
-    reports {
-        sarif.required = true
-    }
-
-    dependencies {
-        detektPlugins("io.gitlab.arturbosch.detekt:detekt-formatting:${detekt.toolVersion}")
     }
 }
 
