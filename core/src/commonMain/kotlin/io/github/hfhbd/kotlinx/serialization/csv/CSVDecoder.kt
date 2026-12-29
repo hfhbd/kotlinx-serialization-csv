@@ -80,23 +80,26 @@ internal class CSVDecoderImpl(
     }
 
     override tailrec fun endStructure(descriptor: SerialDescriptor) {
-        val next = nodes.peek()
-        when (next) {
+        when (nodes.peek()) {
             is CSVNode.Element -> {
                 if (level == 0) {
-                    nodes.next()
+                    val _ = nodes.next()
                     endStructure(descriptor)
                 }
             }
 
-            CSVNode.NewLine -> nodes.next()
+            CSVNode.NewLine -> {
+                val _ = nodes.next()
+            }
             null -> {}
         }
     }
 
     override fun decodeNull(): Nothing? {
         when (nodes.peek()) {
-            is CSVNode.Element -> nodes.next()
+            is CSVNode.Element -> {
+                val _ = nodes.next()
+            }
             CSVNode.NewLine -> Unit
             null -> Unit
         }

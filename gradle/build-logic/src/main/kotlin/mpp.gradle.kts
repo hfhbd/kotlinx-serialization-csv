@@ -21,8 +21,6 @@ kotlin {
         allWarningsAsErrors = true
         progressiveMode = true
         extraWarnings = true
-
-        optIn.add("kotlin.time.ExperimentalTime")
     }
 
     abiValidation {}
@@ -53,30 +51,22 @@ kotlin {
     }
 
     // tier 1
-    linuxX64()
-    macosX64()
     macosArm64()
     iosSimulatorArm64()
-    iosX64()
-
-    // tier 2
-    linuxArm64()
-    watchosSimulatorArm64()
-    watchosX64()
-    watchosArm32()
-    watchosArm64()
-    tvosSimulatorArm64()
-    tvosX64()
-    tvosArm64()
     iosArm64()
 
+    // tier 2
+    linuxX64()
+    linuxArm64()
+    watchosSimulatorArm64()
+    watchosArm64()
+    tvosSimulatorArm64()
+    tvosArm64()
+
     // tier 3
-    androidNativeArm32()
-    androidNativeArm64()
-    androidNativeX86()
-    androidNativeX64()
     mingwX64()
     watchosDeviceArm64()
+    iosX64()
 
     sourceSets {
         commonTest {
@@ -107,8 +97,8 @@ publishing {
             classifier = "javadoc"
         }
         pom {
-            name = "app.softwork CSV and FLF kotlinx.serialization"
-            description = "A multiplatform Kotlin CSV and FLF kotlinx.serialization library"
+            name = "app.softwork CSV kotlinx.serialization"
+            description = "A multiplatform Kotlin CSV kotlinx.serialization library"
             url = "https://github.com/hfhbd/kotlinx-serialization-csv"
             licenses {
                 license {
