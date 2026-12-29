@@ -4,18 +4,8 @@ import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.descriptors.StructureKind
-import kotlin.jvm.JvmInline
 
-internal sealed interface CSVNode {
-    @JvmInline
-    value class Element(val value: String) : CSVNode
-    data object NewLine : CSVNode
-}
-
-internal fun String.parse(
-    separator: Char = ',',
-    lineSeparator: String = "\n",
-): StatefulIterator<CSVNode> = iterator {
+internal fun String.parse(separator: Char = ',', lineSeparator: String = "\n"): StatefulIterator<CSVNode> = iterator {
     var index = 0
 
     main@ while (true) {
@@ -45,7 +35,7 @@ internal fun String.parse(
                                         if (indexOfClosingQuotes == lastIndex) {
                                             val text = substring(start + 1, indexOfClosingQuotes).replace(
                                                 oldValue = "\"\"",
-                                                newValue = "\""
+                                                newValue = "\"",
                                             )
                                             val node = CSVNode.Element(text)
                                             yield(node)
@@ -62,7 +52,7 @@ internal fun String.parse(
                                     }
 
                                     null -> throw SerializationException(
-                                        "Missing end of quotes at ${indexOfClosingQuotes - 1}"
+                                        "Missing end of quotes at ${indexOfClosingQuotes - 1}",
                                     )
                                 }
                                 indexOfClosingQuotes += 1

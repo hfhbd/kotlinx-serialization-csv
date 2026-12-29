@@ -10,7 +10,7 @@ plugins {
     id("io.github.hfhbd.mavencentral")
     id("org.jetbrains.dokka")
     id("app.cash.licensee")
-    id("io.gitlab.arturbosch.detekt")
+    id("dev.detekt")
 }
 
 kotlin {
@@ -163,13 +163,24 @@ dokka {
 
 detekt {
     parallel = true
-    autoCorrect = true
+    autoCorrect = providers.gradleProperty("autoCorrectDetekt").map { it.toBoolean() }.orElse(true)
     buildUponDefaultConfig = true
-    reports {
-        sarif.required = true
-    }
+    ignoreFailures = providers.gradleProperty("ignoreDetektFailures").map { it.toBoolean() }.orElse(false)
 
     dependencies {
-        detektPlugins("io.gitlab.arturbosch.detekt:detekt-formatting:${detekt.toolVersion}")
+        plugin("dev.detekt:detekt-rules-ktlint-wrapper:${toolVersion.get()}")
+    }
+}
+
+tasks.register<Delete>("deleteDetektBaseline") {
+    delete(tasks.detekt.flatMap { it.baseline })
+}
+
+configurations.consumable("sarif") {
+    attributes {
+        attribute(Usage.USAGE_ATTRIBUTE, named("detekt-sarif"))
+    }
+    outgoing {
+        artifact(tasks.detektCommonMainSourceSet.flatMap { it.reports.sarif.outputLocation })
     }
 }

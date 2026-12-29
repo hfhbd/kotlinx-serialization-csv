@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:CSVParser.kt:internal fun String.parse: StatefulIterator&lt;CSVNode></ID>
+    <ID>LongMethod:CSVParser.kt:internal fun String.parse: StatefulIterator&lt;CSVNode></ID>
+    <ID>LoopWithTooManyJumpStatements:CSVParser.kt:while</ID>
+    <ID>ReturnCount:CSVDecoder.kt:CSVDecoderImpl$override fun beginStructure: CompositeDecoder</ID>
+    <ID>ReturnCount:CSVDecoder.kt:CSVDecoderImpl$override fun decodeElementIndex: Int</ID>
+    <ID>ReturnCount:CSVParser.kt:@ExperimentalSerializationApi internal fun List&lt;String>.isSequentially: Boolean</ID>
+    <ID>ReturnCount:StatefulIterator.kt:&lt;no name provided>$override fun peek: T?</ID>
+    <ID>TooManyFunctions:CSVDecoder.kt:CSVDecoderImpl : AbstractDecoderCSVDecoder</ID>
+  </CurrentIssues>
+</SmellBaseline>

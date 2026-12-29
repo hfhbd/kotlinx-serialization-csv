@@ -12,7 +12,9 @@ import kotlinx.serialization.encoding.CompositeDecoder
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.modules.SerializersModule
 
-public interface CSVDecoder : Decoder, CompositeDecoder {
+public interface CSVDecoder :
+    Decoder,
+    CompositeDecoder {
     public val configuration: CSVConfiguration
 }
 
@@ -23,7 +25,8 @@ internal class CSVDecoderImpl(
     override val configuration: CSVConfiguration,
     val decodesSequentially: Boolean,
     private val level: Int,
-) : AbstractDecoder(), CSVDecoder {
+) : AbstractDecoder(),
+    CSVDecoder {
 
     private var index = 0
     private var currentRow = 0
@@ -91,6 +94,7 @@ internal class CSVDecoderImpl(
             CSVNode.NewLine -> {
                 val _ = nodes.next()
             }
+
             null -> {}
         }
     }
@@ -100,7 +104,9 @@ internal class CSVDecoderImpl(
             is CSVNode.Element -> {
                 val _ = nodes.next()
             }
+
             CSVNode.NewLine -> Unit
+
             null -> Unit
         }
         index += 1
@@ -147,7 +153,7 @@ internal class CSVDecoderImpl(
     }
 
     private fun throwUnknownValue(): Nothing = throw SerializationException(
-        "Missing value at the end of line ${currentRow + READABLE_LINE_NUMBER + HEADER_OFFSET}"
+        "Missing value at the end of line ${currentRow + READABLE_LINE_NUMBER + HEADER_OFFSET}",
     )
 
     override fun decodeEnum(enumDescriptor: SerialDescriptor): Int = enumDescriptor.elementNames.indexOf(decodeString())
@@ -172,9 +178,8 @@ internal class CSVDecoderImpl(
         }
     }
 
-    override fun <T : Any> decodeNullableSerializableValue(deserializer: DeserializationStrategy<T?>): T? {
-        return super<AbstractDecoder>.decodeNullableSerializableValue(deserializer)
-    }
+    override fun <T : Any> decodeNullableSerializableValue(deserializer: DeserializationStrategy<T?>): T? =
+        super<AbstractDecoder>.decodeNullableSerializableValue(deserializer)
 }
 
 private const val READABLE_LINE_NUMBER = 1

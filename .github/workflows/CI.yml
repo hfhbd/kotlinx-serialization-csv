@@ -19,8 +19,22 @@ jobs:
 
       - name: Build with Gradle
         run: ./gradlew build
+
+      - name: Detekt
+        run: ./gradlew :mergeDetektSarif
+        if: always()
+
       - name: Upload SARIF to Github using the upload-sarif action
         uses: github/codeql-action/upload-sarif@v4.39.7
-        if: success() || failure()
+        if: always()
         with:
           sarif_file: build/reports/detekt/detekt.sarif
+          category: detekt
+
+      - name: Create baseline to upload suppressed code-smells to GitHub
+        run: ./gradlew deleteDetektBaseline :mergeDetektSarif -PignoreDetektFailures=true
+      - name: Upload detekt baseline to Github
+        uses: github/codeql-action/upload-sarif@v4.39.7
+        with:
+          sarif_file: build/reports/detekt/detekt.sarif
+          category: detektBaseline

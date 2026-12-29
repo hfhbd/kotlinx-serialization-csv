@@ -19,12 +19,11 @@ public sealed class CSVFormat(public val configuration: CSVConfiguration) : Stri
     override val serializersModule: SerializersModule get() = configuration.serializersModule
 
     public enum class NumberFormat {
-        Dot, Comma,
+        Dot,
+        Comma,
     }
 
-    internal class Custom internal constructor(
-        configuration: CSVConfiguration
-    ) : CSVFormat(configuration)
+    internal class Custom internal constructor(configuration: CSVConfiguration) : CSVFormat(configuration)
 
     @ThreadLocal
     public companion object Default : CSVFormat(CSVConfiguration.default) {
@@ -46,7 +45,7 @@ public sealed class CSVFormat(public val configuration: CSVConfiguration) : Stri
                     configuration = configuration,
                     decodesSequentially = isSequentially,
                     level = if (deserializer.descriptor.kind is StructureKind.LIST) -1 else 0,
-                )
+                ),
             )
         } else {
             val decodesSequentially = deserializer.descriptor.kind !is StructureKind.LIST
@@ -57,7 +56,7 @@ public sealed class CSVFormat(public val configuration: CSVConfiguration) : Stri
                     configuration = configuration,
                     decodesSequentially = decodesSequentially,
                     level = if (deserializer.descriptor.kind is StructureKind.LIST) -1 else 0,
-                )
+                ),
             )
         }
     }
@@ -77,7 +76,7 @@ public sealed class CSVFormat(public val configuration: CSVConfiguration) : Stri
 
         serializer.serialize(
             encoder = CSVEncoderImpl(this, configuration),
-            value = value
+            value = value,
         )
     }
 }

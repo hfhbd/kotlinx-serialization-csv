@@ -7,15 +7,16 @@ import kotlinx.serialization.encoding.CompositeEncoder
 import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.modules.SerializersModule
 
-public interface CSVEncoder : Encoder, CompositeEncoder {
+public interface CSVEncoder :
+    Encoder,
+    CompositeEncoder {
     public val configuration: CSVConfiguration
 }
 
 @ExperimentalSerializationApi
-internal class CSVEncoderImpl(
-    private val builder: StringBuilder,
-    override val configuration: CSVConfiguration,
-) : AbstractEncoder(), CSVEncoder {
+internal class CSVEncoderImpl(private val builder: StringBuilder, override val configuration: CSVConfiguration) :
+    AbstractEncoder(),
+    CSVEncoder {
     override val serializersModule: SerializersModule
         get() = configuration.serializersModule
 
