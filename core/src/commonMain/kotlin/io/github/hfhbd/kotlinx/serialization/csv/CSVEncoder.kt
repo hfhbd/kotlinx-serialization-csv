@@ -71,7 +71,9 @@ internal class CSVEncoderImpl(
 
     override fun encodeInline(descriptor: SerialDescriptor): Encoder {
         if (level == 0) {
-            builder.append(configuration.lineSeparator)
+            if (builder.isNotEmpty()) {
+                builder.append(configuration.lineSeparator)
+            }
             afterFirst = false
         }
         return this

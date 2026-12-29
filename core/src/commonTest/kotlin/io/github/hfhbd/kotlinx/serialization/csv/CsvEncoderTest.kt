@@ -177,6 +177,13 @@ class CsvEncoderTest {
     }
 
     @Test
+    fun inlineWithoutHeader() {
+        val format = CSVFormat { includeHeader = false }
+        val csv = format.encodeToString(FooInline.serializer(), FooInline(42.42))
+        assertEquals("42.42", csv)
+    }
+
+    @Test
     fun inlineTest() {
         val csv = CSVFormat.encodeToString(FooInline.serializer(), FooInline(42.42))
 
