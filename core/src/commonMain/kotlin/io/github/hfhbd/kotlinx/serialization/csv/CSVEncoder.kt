@@ -84,10 +84,11 @@ internal class CSVEncoderImpl(
     }
 }
 
+private fun String.needsQuotes(configuration: CSVConfiguration): Boolean =
+    '"' in this || configuration.separator in this || configuration.lineSeparator in this
+
 internal fun StringBuilder.appendField(value: String, configuration: CSVConfiguration) {
-    if (configuration.alwaysEmitQuotes || '"' in value || configuration.separator in value ||
-        configuration.lineSeparator in value
-    ) {
+    if (configuration.alwaysEmitQuotes || value.needsQuotes(configuration)) {
         append('"')
         append(value.replace("\"", "\"\""))
         append('"')
