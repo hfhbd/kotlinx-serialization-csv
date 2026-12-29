@@ -1,5 +1,5 @@
 [versions]
-kotlin = "2.4.10"
+kotlin = "2.5.0"
 serialization = "1.13.0"
 
 [libraries]
@@ -12,5 +12,5 @@ kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", versi
 mavencentral = { id = "io.github.hfhbd.mavencentral", version = "0.0.23" }
 dokka = { id = "org.jetbrains.dokka", version = "2.3.1" }
 licensee = { id = "app.cash.licensee", version = "1.14.1" }
-detekt = { id = "io.gitlab.arturbosch.detekt", version = "1.23.8" }
+detekt = { id = "dev.detekt", version = "2.0.0-alpha.8" }
 foojay = { id = "org.gradle.toolchains.foojay-resolver-convention", version = "1.0.0" }

@@ -1,5 +1,6 @@
 plugins {
     id("org.jetbrains.dokka")
+    id("merge-detekt")
 }
 
 dokka {
@@ -13,6 +14,14 @@ dokka {
     }
     pluginsConfiguration.html {
         homepageLink = "https://github.com/hfhbd/kotlinx-serialization-csv"
+    }
+}
+
+mergeDetekt {
+    dependencies {
+        for (subproject in subprojects) {
+            sarif(project(subproject.path))
+        }
     }
 }
 

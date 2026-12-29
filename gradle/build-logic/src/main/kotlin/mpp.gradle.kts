@@ -10,7 +10,7 @@ plugins {
     id("io.github.hfhbd.mavencentral")
     id("org.jetbrains.dokka")
     id("app.cash.licensee")
-    id("io.gitlab.arturbosch.detekt")
+    id("dev.detekt")
 }
 
 kotlin {
@@ -21,8 +21,6 @@ kotlin {
         allWarningsAsErrors = true
         progressiveMode = true
         extraWarnings = true
-
-        optIn.add("kotlin.time.ExperimentalTime")
     }
 
     abiValidation {}
@@ -53,30 +51,22 @@ kotlin {
     }
 
     // tier 1
-    linuxX64()
-    macosX64()
     macosArm64()
     iosSimulatorArm64()
-    iosX64()
-
-    // tier 2
-    linuxArm64()
-    watchosSimulatorArm64()
-    watchosX64()
-    watchosArm32()
-    watchosArm64()
-    tvosSimulatorArm64()
-    tvosX64()
-    tvosArm64()
     iosArm64()
 
+    // tier 2
+    linuxX64()
+    linuxArm64()
+    watchosSimulatorArm64()
+    watchosArm64()
+    tvosSimulatorArm64()
+    tvosArm64()
+
     // tier 3
-    androidNativeArm32()
-    androidNativeArm64()
-    androidNativeX86()
-    androidNativeX64()
     mingwX64()
     watchosDeviceArm64()
+    iosX64()
 
     sourceSets {
         commonTest {
@@ -107,8 +97,8 @@ publishing {
             classifier = "javadoc"
         }
         pom {
-            name = "app.softwork CSV and FLF kotlinx.serialization"
-            description = "A multiplatform Kotlin CSV and FLF kotlinx.serialization library"
+            name = "app.softwork CSV kotlinx.serialization"
+            description = "A multiplatform Kotlin CSV kotlinx.serialization library"
             url = "https://github.com/hfhbd/kotlinx-serialization-csv"
             licenses {
                 license {
@@ -173,13 +163,24 @@ dokka {
 
 detekt {
     parallel = true
-    autoCorrect = true
+    autoCorrect = providers.gradleProperty("autoCorrectDetekt").map { it.toBoolean() }.orElse(true)
     buildUponDefaultConfig = true
-    reports {
-        sarif.required = true
-    }
+    ignoreFailures = providers.gradleProperty("ignoreDetektFailures").map { it.toBoolean() }.orElse(false)
 
     dependencies {
-        detektPlugins("io.gitlab.arturbosch.detekt:detekt-formatting:${detekt.toolVersion}")
+        plugin("dev.detekt:detekt-rules-ktlint-wrapper:${toolVersion.get()}")
+    }
+}
+
+tasks.register<Delete>("deleteDetektBaseline") {
+    delete(tasks.detekt.flatMap { it.baseline })
+}
+
+configurations.consumable("sarif") {
+    attributes {
+        attribute(Usage.USAGE_ATTRIBUTE, named("detekt-sarif"))
+    }
+    outgoing {
+        artifact(tasks.detektCommonMainSourceSet.flatMap { it.reports.sarif.outputLocation })
     }
 }
