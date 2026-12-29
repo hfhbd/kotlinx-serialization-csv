@@ -1,6 +1,8 @@
 package io.github.hfhbd.kotlinx.serialization.csv
 
 import kotlinx.serialization.ExperimentalSerializationApi
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -9,6 +11,25 @@ import kotlin.time.Instant
 
 @ExperimentalSerializationApi
 class CsvEncoderTest {
+
+    @Test
+    fun quoteInsideField() {
+        val row = FooString(1, "12\" display", 2)
+        val csv = CSVFormat.encodeToString(FooString.serializer(), row)
+        assertEquals("bar,value,foo\n1,\"12\"\" display\",2", csv)
+        assertEquals(row, CSVFormat.decodeFromString(FooString.serializer(), csv))
+    }
+
+    @Serializable
+    private data class NamedColumn(@SerialName("last, first") val name: String)
+
+    @Test
+    fun separatorInsideHeader() {
+        val row = NamedColumn("Alice")
+        val csv = CSVFormat.encodeToString(NamedColumn.serializer(), row)
+        assertEquals("\"last, first\"\nAlice", csv)
+        assertEquals(row, CSVFormat.decodeFromString(NamedColumn.serializer(), csv))
+    }
 
     @Test
     fun normal() {

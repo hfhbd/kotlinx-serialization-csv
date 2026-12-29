@@ -26,16 +26,7 @@ internal class CSVEncoderImpl(
         if (afterFirst) {
             builder.append(configuration.separator)
         }
-        val valueToAppend = value.toString()
-        val quote =
-            configuration.alwaysEmitQuotes || configuration.separator in valueToAppend || configuration.lineSeparator in valueToAppend
-        if (quote) {
-            builder.append('"')
-            builder.append(valueToAppend.escapeQuotes())
-            builder.append('"')
-        } else {
-            builder.append(valueToAppend)
-        }
+        builder.appendField(value.toString(), configuration)
         afterFirst = true
     }
 
@@ -91,4 +82,14 @@ internal class CSVEncoderImpl(
     }
 }
 
-internal fun String.escapeQuotes(): String = replace("\"", "\"\"")
+internal fun StringBuilder.appendField(value: String, configuration: CSVConfiguration) {
+    if (configuration.alwaysEmitQuotes || '"' in value || configuration.separator in value ||
+        configuration.lineSeparator in value
+    ) {
+        append('"')
+        append(value.replace("\"", "\"\""))
+        append('"')
+    } else {
+        append(value)
+    }
+}

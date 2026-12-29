@@ -71,13 +71,7 @@ public sealed class CSVFormat(public val configuration: CSVConfiguration) : Stri
                 if (isNotEmpty()) {
                     append(configuration.separator)
                 }
-                if (configuration.alwaysEmitQuotes) {
-                    append('"')
-                    append(header.escapeQuotes())
-                    append('"')
-                } else {
-                    append(header)
-                }
+                appendField(header, configuration)
             }
         }
 
